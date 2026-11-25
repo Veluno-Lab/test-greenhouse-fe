@@ -66,7 +66,7 @@ table.t td.wrap{white-space:normal;min-width:180px}
 @media (max-width:1180px){.g5,.g6{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:1fr 1fr}.g-main,.g-side,.g-r{grid-template-columns:1fr}}
 @media (max-width:900px){
   .w .side{position:fixed;left:0;z-index:70;transform:translateX(-100%);transition:transform .2s;width:270px} .w .side.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.2)} .scrim{display:block;position:fixed;inset:0;background:rgba(16,24,40,.4);z-index:65;border:0}
-  .w .tbtn.hamb{display:flex;flex:none} .w .top{padding:0 14px;gap:10px} .w .top .kbd,.userbox .nm{display:none} .w .top .search{width:auto;flex:1;min-width:0} .w .content{padding:16px 14px 96px}
+  .w .tbtn.themebtn{display:none} .w .tbtn.hamb{display:flex;flex:none} .w .top{padding:0 14px;gap:10px} .w .top .kbd,.userbox .nm{display:none} .w .top .search{width:auto;flex:1;min-width:0} .w .content{padding:16px 14px 96px}
   .g2,.g3{grid-template-columns:1fr} .g4,.g5,.g6{grid-template-columns:1fr 1fr;gap:10px} .fgrid,.fgrid.c3{grid-template-columns:1fr} .kv{grid-template-columns:minmax(90px,120px) 1fr}
   .w .kpi .val{font-size:20px} .w .kpi{padding:12px} .w .content>.ph h1{font-size:19px} .pop.r{width:min(340px,92vw);right:-60px}
   .mtabs{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:40;padding:6px 4px calc(8px + env(safe-area-inset-bottom))} .mtabs a,.mtabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font:500 10.5px "BVP";color:var(--ink3);text-decoration:none;border:0;background:none;white-space:nowrap;overflow:hidden} .mtabs .on{color:var(--g700);font-weight:700} .mtabs .i{width:22px;height:22px}

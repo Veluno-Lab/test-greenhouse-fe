@@ -1,0 +1,12 @@
+/* Chế độ chữ đen: chữ và icon menu / nội dung màu đen; nút, logo và màu trạng thái giữ nguyên. */
+[data-theme="black"]{--ink:#000;--ink2:#111;--ink3:#262626;--ink4:#595959}
+[data-theme="black"] body{color:#000}
+[data-theme="black"] .w .side,[data-theme="black"] .w .nav,[data-theme="black"] .w .nav .i,[data-theme="black"] .w .nav.on,[data-theme="black"] .w .nav.on .i{color:#000}
+[data-theme="black"] .w .navg,[data-theme="black"] .w .brand span{color:#404040}
+[data-theme="black"] .w .tbtn .i{color:#000}
+[data-theme="black"] a:not(.btn):not(.lnk):not(.brand){color:#000}
+[data-theme="black"] .crumb .lnk,[data-theme="black"] .pop .it .i,[data-theme="black"] .tabs .tb,[data-theme="black"] .tabs .tb.on,[data-theme="black"] .mtabs a,[data-theme="black"] .mtabs button{color:#000!important}
+[data-theme="black"] .tabs .tb.on .n,[data-theme="black"] .role,[data-theme="black"] .chip.c-neu{color:#000}
+[data-theme="black"] .al,[data-theme="black"] .card b[style*="--g700"],[data-theme="black"] .litem .ico:not(.unread),[data-theme="black"] .kpi .delta.up{color:#000}
+[data-theme="black"] .doc .hand{color:#000}
+[data-theme="black"] svg text[fill="#7A858F"],[data-theme="black"] svg text[fill="#1D2731"]{fill:#000}
