@@ -1,10 +1,10 @@
 import { useSyncExternalStore } from 'react';
 
-/** green = giao diện mặc định; black = chữ đen, nút và logo giữ màu xanh. */
+/** black = mặc định: chữ đen, nút và logo màu xanh; green = chữ menu / liên kết màu xanh. */
 export type Theme = 'green' | 'black';
-export const THEME_LABEL: Record<Theme, string> = { green: 'Chữ xanh (mặc định)', black: 'Chữ đen' };
+export const THEME_LABEL: Record<Theme, string> = { black: 'Chữ đen (mặc định)', green: 'Chữ xanh' };
 const KEY = 'gh.theme', subs = new Set<() => void>();
-const load = (): Theme => { try { return localStorage.getItem(KEY) === 'black' ? 'black' : 'green'; } catch { return 'green'; } };
+const load = (): Theme => { try { return localStorage.getItem(KEY) === 'green' ? 'green' : 'black'; } catch { return 'black'; } };
 let current = load();
 const apply = () => { document.documentElement.dataset.theme = current; };
 apply();
