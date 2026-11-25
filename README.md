@@ -12,4 +12,4 @@ src/
   styles/      ds.css + erp.css (bản thiết kế), app.css (lớp ứng dụng, responsive, in)
 ```
 Chạy: `nvm use && npm ci && npm run dev` (API mặc định `http://localhost:3000`, đổi bằng `VITE_API_PROXY`).
-Triển khai: push `main` → runner build image → `helm upgrade` vào namespace `greenhouse`, NodePort 30110. Nginx chuyển `/api` sang `greenhouse-be`.
+Triển khai: push `main` → runner build image → cập nhật tag ở `owlle_deployment/charts/greenhouse/values-dev.yaml` → Argo CD (`greenhouse-dev`) đồng bộ, NodePort 30110. Nginx chuyển `/api` sang `greenhouse-be`.
