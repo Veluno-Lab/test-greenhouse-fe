@@ -1,0 +1,10 @@
+import { useState } from 'react';
+import { qs } from '../../api/client';
+import { useGet } from '../../api/hooks';
+import { Card, Inp, Modal, Page, Pager, Search, Table } from '../../components/ui';
+import { dt } from '../../lib/format';
+
+export default function Audit() {
+  const [q, setQ] = useState(''), [from, setFrom] = useState(''), [to, setTo] = useState(''), [page, setPage] = useState(1), [x, setX] = useState<any>(null), list = useGet(`/audit${qs({ q, from, to, page, limit: 40 })}`, { keep: true });
+  return <Page crumb={['Hệ thống', 'Nhật ký']} title="Nhật ký thao tác"><Card pad={false}><div className="filters"><Search value={q} onChange={(v) => { setQ(v); setPage(1); }} ph="Người dùng, thao tác, đối tượng…" /><Inp sm type="date" style={{ width: 150 }} value={from} onChange={setFrom} /><Inp sm type="date" style={{ width: 150 }} value={to} onChange={setTo} /></div><Table cmp rows={list.data?.items} q={list} onRow={setX} empty="Không có nhật ký" emptyIcon="history" cols={[{ h: 'Thời gian', cell: (r: any) => dt(r.createdAt) }, { h: 'Người dùng', cell: (r: any) => <b>{r.userName}</b> }, { h: 'Thao tác', cell: (r: any) => r.action }, { h: 'Đối tượng', cell: (r: any) => <span className="ellip" style={{ maxWidth: 320, display: 'inline-block' }}>{r.entityId}</span> }, { h: 'IP', cell: (r: any) => r.ip ?? '—' }]} />{list.data && <Pager page={page} limit={40} total={list.data.total} onPage={setPage} />}</Card>{x && <Modal size="lg" title={x.action} onClose={() => setX(null)}><div className="col gap12"><div className="sm muted">{x.userName} · {dt(x.createdAt)} · {x.device}</div>{x.before !== undefined && x.before !== null && <><b className="sm">Trước</b><pre style={{ whiteSpace: 'pre-wrap', fontSize: 12, background: 'var(--bg)', padding: 10, borderRadius: 8 }}>{JSON.stringify(x.before, null, 2)}</pre></>}<b className="sm">Sau / dữ liệu gửi</b><pre style={{ whiteSpace: 'pre-wrap', fontSize: 12, background: 'var(--bg)', padding: 10, borderRadius: 8 }}>{JSON.stringify(x.after ?? {}, null, 2)}</pre></div></Modal>}</Page>;
+}

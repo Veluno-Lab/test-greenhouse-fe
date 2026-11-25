@@ -1,0 +1,153 @@
+/* =========================================================
+   GreenHouseVN ERP – phần mở rộng của Design System v1 (ds.css)
+   KHÔNG thay token / màu / font của ds.css. Chỉ bổ sung component
+   cần cho nghiệp vụ mới: form, modal, toast, stepper, phiếu in,
+   trạng thái rỗng / lỗi / đang tải, cho phép cuộn khi mở trên trình duyệt.
+   ========================================================= */
+
+/* Cho phép trang dài cuộn được khi xem trực tiếp (ảnh PNG vẫn chụp 1440×900) */
+body.w{height:auto;min-height:max(900px,100vh);overflow:auto}
+.w .side{min-height:900px}
+.w .content{overflow:visible}
+.w .nav{cursor:pointer;text-decoration:none}
+.w .side a.nav:hover{background:rgba(255,255,255,.07)}
+body.m{overflow:hidden}
+.m .scroll{overflow-y:auto;padding-bottom:16px}
+.m .scroll::-webkit-scrollbar{display:none}
+.m .tab{cursor:pointer;text-decoration:none}
+[data-open],[data-toast],[data-tab],[data-href],.btn{cursor:pointer}
+
+/* ---------- Form ---------- */
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.fgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fgrid .full{grid-column:1/-1}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl>label{font:600 12.5px "BVP";color:var(--ink2)}
+.fl>label .req{color:var(--bad)}
+.inp{height:38px;border:1px solid var(--line);border-radius:9px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;font:500 13.5px "BVP";color:var(--ink)}
+.inp .i{width:16px;height:16px;color:var(--ink3)}
+.inp.ph{color:var(--ink4)}
+.inp.dis{background:var(--bg);color:var(--ink2)}
+.inp.err{border-color:var(--bad);box-shadow:0 0 0 3px rgba(192,57,43,.1)}
+.inp .suf{margin-left:auto;color:var(--ink3);font-size:12.5px}
+.ta{min-height:74px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:500 13px/1.5 "BVP";color:var(--ink2);background:#fff}
+.hint{font-size:11.5px;color:var(--ink3)}
+.hint.err{color:var(--bad)}
+.radio{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.radio .o{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink4);flex:none}
+.radio.on{border-color:var(--g600);background:var(--g50)}
+.radio.on .o{border:5px solid var(--g700)}
+.switch{width:34px;height:20px;border-radius:99px;background:var(--line);position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch.on{background:var(--g600)}
+.switch.on::after{left:16px}
+
+/* ---------- Thông báo trong trang ---------- */
+.al{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;border:1px solid}
+.al .i{width:18px;height:18px;flex:none;margin-top:1px}
+.al-ok{background:var(--okbg);border-color:#BFE3CB;color:#14532D}
+.al-warn{background:var(--warnbg);border-color:#F6D7A8;color:#7C3A06}
+.al-bad{background:var(--badbg);border-color:#F3C3BD;color:#7F1D1D}
+.al-info{background:var(--infobg);border-color:#C8DAFD;color:#1E3A8A}
+
+
+/* ---------- Modal ---------- */
+.mbg{position:fixed;inset:0;background:rgba(16,24,40,.45);display:none;align-items:center;justify-content:center;z-index:60}
+.mbg.open{display:flex}
+.mdl{width:600px;max-width:94vw;max-height:88vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(16,24,40,.25)}
+.mdl.lg{width:820px}
+.mdl-h{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line2)}
+.mdl-h h3{font-size:16px;font-weight:700}
+.mdl-b{padding:18px 20px}
+.mdl-f{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--line2);background:#FAFBFB;border-radius:0 0 16px 16px}
+.m .mdl{width:100%;max-width:100%;border-radius:18px 18px 0 0;align-self:flex-end}
+
+/* ---------- Toast ---------- */
+.toasts{position:fixed;top:76px;right:24px;display:flex;flex-direction:column;gap:8px;z-index:80}
+.m .toasts{top:60px;right:12px;left:12px}
+.toast{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;padding:10px 14px;box-shadow:var(--sh2);font:600 13px "BVP";min-width:280px;animation:tin .2s ease-out}
+.toast.err{border-left-color:var(--bad)}
+.toast .i{width:18px;height:18px;color:var(--ok)}
+.toast.err .i{color:var(--bad)}
+@keyframes tin{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- Tabs nội dung ---------- */
+[data-panel]{display:none}
+[data-panel].on{display:block}
+.seg{display:inline-flex;background:var(--line2);border-radius:10px;padding:3px;gap:2px}
+.seg span{padding:6px 12px;border-radius:8px;font:600 12.5px "BVP";color:var(--ink3)}
+.seg span.on{background:#fff;color:var(--ink);box-shadow:var(--sh1)}
+
+/* ---------- Stepper phê duyệt ---------- */
+.steps{display:flex;gap:0;align-items:flex-start}
+.steps .st{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;font-size:12px;gap:6px;color:var(--ink3)}
+.steps .st::before{content:"";position:absolute;top:13px;left:-50%;right:50%;height:2px;background:var(--line)}
+.steps .st:first-child::before{display:none}
+.steps .st .n{width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 12px "BVP";position:relative;z-index:1}
+.steps .st.done{color:var(--ink2)}
+.steps .st.done .n{background:var(--g700);border-color:var(--g700);color:#fff}
+.steps .st.done::before,.steps .st.cur::before{background:var(--g600)}
+.steps .st.cur .n{border-color:var(--warn);color:var(--warn);box-shadow:0 0 0 4px var(--warnbg)}
+.steps .st.cur{color:var(--ink);font-weight:600}
+.steps .st.bad .n{border-color:var(--bad);color:var(--bad)}
+
+/* Timeline dọc */
+.tl{display:flex;flex-direction:column}
+.tl .e{display:flex;gap:12px;padding-bottom:14px;position:relative}
+.tl .e::before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:var(--line2)}
+.tl .e:last-child::before{display:none}
+.tl .e .d{width:24px;height:24px;border-radius:50%;background:var(--g100);color:var(--g700);display:flex;align-items:center;justify-content:center;flex:none}
+.tl .e .d .i{width:14px;height:14px}
+.tl .e .d.w{background:var(--warnbg);color:var(--warn)}
+.tl .e .d.b{background:var(--badbg);color:var(--bad)}
+.tl .e .d.n{background:var(--line2);color:var(--ink3)}
+
+/* KV rows */
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;font-size:13px}
+.kv>span:nth-child(odd){color:var(--ink3)}
+.kv>span:nth-child(even){font-weight:600}
+
+/* Trạng thái rỗng / đang tải */
+.empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:36px 16px;color:var(--ink3);text-align:center;font-size:13px}
+.empty .i{width:38px;height:38px;color:var(--ink4)}
+.skel{background:linear-gradient(90deg,#EEF1F3 25%,#F6F8F9 50%,#EEF1F3 75%);background-size:200% 100%;border-radius:6px;height:12px;animation:sk 1.2s infinite}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* Thẻ vai trò */
+.role{display:inline-flex;align-items:center;gap:6px;font:600 11.5px "BVP";padding:3px 9px;border-radius:99px;background:var(--g50);color:var(--g800);border:1px solid var(--g200)}
+
+/* Bảng nhỏ gọn */
+table.t.cmp td,table.t.cmp th{padding:8px 10px}
+table.t tfoot td{font-weight:700;background:#F8FAF9;border-top:1px solid var(--line)}
+td .sub{font-size:11.5px;color:var(--ink3)}
+.matrix td.c{font:700 12px "BVP"}
+
+/* ---------- Phiếu in: Lệnh sản xuất & Phiếu KTCL (theo mẫu giấy hiện hành) ---------- */
+.doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 30px;box-shadow:var(--sh1);font-size:12.5px}
+.doc .dh{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:6px}
+.doc .dh .co{font:800 17px "BVP";letter-spacing:.3px}
+.doc .dh .tt{font:700 14.5px "BVP";margin-top:4px}
+.doc table.g{width:100%;border-collapse:collapse}
+.doc table.g td,.doc table.g th{border:1px solid #9AA5AE;padding:6px 8px;vertical-align:top}
+.doc table.g th{background:#F3F5F4;font:700 11.5px "BVP";text-align:center}
+.doc .lbl{color:var(--ink3);font-size:11px;display:block}
+.doc .hand{font:600 13px "BVP";color:#1E3A8A}
+.doc .sig{height:58px;display:flex;align-items:flex-end;justify-content:center;color:var(--ink3);font-size:11px}
+
+/* Mobile extras */
+.m .mcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--sh1);margin-bottom:12px}
+.m .mkpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m .mkpi>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.m .mkpi .v{font:700 19px "BVP";margin-top:4px}
+.m .mkpi .l{font-size:11.5px;color:var(--ink3)}
+.m .rowi{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line2)}
+.m .rowi:last-child{border-bottom:none}
+.m .pill{display:inline-flex;padding:6px 12px;border-radius:99px;border:1px solid var(--line);font:600 12.5px "BVP";color:var(--ink2);background:#fff;white-space:nowrap}
+.m .pill.on{background:var(--g700);color:#fff;border-color:var(--g700)}
+.m .hscroll{display:flex;gap:8px;overflow:hidden}
+
+/* Bảng rộng trong thẻ: không cho tràn ra ngoài thẻ */
+.card{min-width:0;overflow:hidden}
+
+a.btn,a.nav,a.tab,.m .sec-t a,.card-h a,.delta a{text-decoration:none}
+a.btn-p{color:#fff}

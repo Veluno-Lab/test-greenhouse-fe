@@ -1,0 +1,184 @@
+/* =========================================================
+   GreenHouseVN – Design System (mockup tokens & components)
+   Brand primary taken from greenhousevn.vn: hsl(151 61% 25%)
+   ========================================================= */
+@font-face{font-family:"BVP";src:url("/fonts/BeVietnamPro-Regular.ttf");font-weight:400}
+@font-face{font-family:"BVP";src:url("/fonts/BeVietnamPro-Medium.ttf");font-weight:500}
+@font-face{font-family:"BVP";src:url("/fonts/BeVietnamPro-SemiBold.ttf");font-weight:600}
+@font-face{font-family:"BVP";src:url("/fonts/BeVietnamPro-Bold.ttf");font-weight:700}
+@font-face{font-family:"BVP";src:url("/fonts/BeVietnamPro-ExtraBold.ttf");font-weight:800}
+
+:root{
+  /* Brand */
+  --g900:#0B3F25; --g800:#104E30; --g700:#19663F; --g600:#1F7A4C; --g500:#2F9361;
+  --g200:#BFDCCB; --g100:#E3F1E9; --g50:#F1F8F4;
+  /* Earth accent (construction / sand) */
+  --sand700:#8A5A1C; --sand500:#C8892B; --sand100:#FBF0DC;
+  /* Neutrals */
+  --ink:#1D2731; --ink2:#4A5560; --ink3:#7A858F; --ink4:#A3ACB4;
+  --line:#E2E7EB; --line2:#EEF1F3; --bg:#F4F6F7; --card:#FFFFFF;
+  /* Status (reserved; always with icon + label) */
+  --ok:#15803D; --okbg:#E7F5EC;
+  --warn:#B45309; --warnbg:#FEF3E2;
+  --bad:#C0392B; --badbg:#FDECEA;
+  --info:#2563EB; --infobg:#EAF1FE;
+  /* AI vs Human semantic */
+  --ai:#5B47D6; --ai2:#7C6CF0; --aibg:#F1EFFE; --ailine:#D9D3FB;
+  --hu:#19663F; --hubg:#E3F1E9;
+  --r-sm:8px; --r:12px; --r-lg:16px;
+  --sh1:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+  --sh2:0 4px 16px rgba(16,24,40,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:"BVP","Segoe UI",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+body{background:var(--bg);overflow:hidden}
+.i{display:inline-flex;width:20px;height:20px;flex:none;align-items:center;justify-content:center}
+.i svg{width:100%;height:100%}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--ink3)} .sm{font-size:12px} .xs{font-size:11px} .b{font-weight:700} .sb{font-weight:600} .md{font-weight:500}
+.row{display:flex;align-items:center} .col{display:flex;flex-direction:column}
+.gap4{gap:4px}.gap6{gap:6px}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap16{gap:16px}.gap20{gap:20px}.gap24{gap:24px}
+.sp{justify-content:space-between} .grow{flex:1;min-width:0} .center{justify-content:center}
+.right{text-align:right}
+.ellip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;font:600 14px "BVP";border:1px solid transparent;white-space:nowrap}
+.btn .i{width:18px;height:18px}
+.btn-p{background:var(--g700);color:#fff;box-shadow:0 1px 2px rgba(25,102,63,.3)}
+.btn-s{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-g{background:var(--g100);color:var(--g800)}
+.btn-ai{background:var(--ai);color:#fff}
+.btn-d{background:#fff;color:var(--bad);border-color:#F3C3BD}
+.btn-w{background:#fff;color:var(--warn);border-color:#F6D7A8}
+.btn-lg{height:52px;border-radius:12px;font-size:16px}
+.btn-sm{height:32px;padding:0 12px;font-size:13px;border-radius:8px}
+.btn-block{width:100%}
+
+/* ---------- Chips / badges ---------- */
+.chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;font:600 12px "BVP";white-space:nowrap}
+.chip .i{width:14px;height:14px}
+.c-ok{background:var(--okbg);color:var(--ok)} .c-warn{background:var(--warnbg);color:var(--warn)}
+.c-bad{background:var(--badbg);color:var(--bad)} .c-info{background:var(--infobg);color:var(--info)}
+.c-ai{background:var(--aibg);color:var(--ai)} .c-neu{background:var(--line2);color:var(--ink2)}
+.c-g{background:var(--g100);color:var(--g800)} .c-sand{background:var(--sand100);color:var(--sand700)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+
+/* ---------- Cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh1)}
+.card-h{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line2)}
+.card-h h3{font-size:15px;font-weight:700}
+.card-b{padding:16px 18px}
+
+/* ---------- Inputs ---------- */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font:600 13px "BVP";color:var(--ink2)}
+.input{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px;color:var(--ink)}
+.input .i{color:var(--ink3);width:20px;height:20px}
+.input.focus{border-color:var(--g600);box-shadow:0 0 0 3px rgba(31,122,76,.15)}
+.input .ph{color:var(--ink4)}
+.check{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--ink4);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.check.on{background:var(--g700);border-color:var(--g700);color:#fff}
+.check .i{width:13px;height:13px}
+
+/* ---------- Progress ---------- */
+.bar{height:8px;border-radius:99px;background:var(--line2);overflow:hidden;display:flex}
+.bar>span{display:block;height:100%;border-radius:99px}
+
+/* ---------- Product art ---------- */
+.pimg{display:flex;align-items:flex-end;justify-content:center;border-radius:10px;background:linear-gradient(160deg,#F3F5F4,#E6EBE8);overflow:hidden}
+.pimg svg{width:78%;height:auto}
+
+/* ======================= MOBILE ======================= */
+body.m{width:390px;height:844px;background:var(--bg);font-size:14px;position:relative}
+.m .sbar{height:47px;display:flex;align-items:center;justify-content:space-between;padding:6px 26px 0 30px;font:600 16px "BVP";position:relative;z-index:5}
+.m .sbar .icons{display:flex;gap:6px;align-items:center}
+.m .sbar.light{color:#fff}
+.m .screen{position:absolute;inset:0;display:flex;flex-direction:column}
+.m .scroll{flex:1;overflow:hidden;padding:0 16px}
+.m .appbar{display:flex;align-items:center;gap:10px;height:52px;padding:0 12px}
+.m .appbar h1{font-size:18px;font-weight:700;flex:1}
+.m .icbtn{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);position:relative}
+.m .icbtn .i{width:20px;height:20px}
+.m .icbtn.ghost{background:transparent;border-color:transparent}
+.m .badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font:700 10.5px/18px "BVP";text-align:center;border:2px solid #fff}
+.m .tabbar{height:84px;background:#fff;border-top:1px solid var(--line);display:flex;padding:8px 6px 0;flex:none}
+.m .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font:500 11px "BVP";color:var(--ink3);position:relative}
+.m .tab .i{width:24px;height:24px}
+.m .tab.on{color:var(--g700);font-weight:700}
+.m .tab .badge{top:-4px;right:22px}
+.m .homeind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#111;z-index:9}
+.m .bottombar{background:#fff;border-top:1px solid var(--line);padding:12px 16px 34px;flex:none}
+.m .sec-t{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
+.m .sec-t h2{font-size:16px;font-weight:700}
+.m .sec-t a{font:600 13px "BVP";color:var(--g700)}
+.m .list-item{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.m .divider{height:1px;background:var(--line2);margin:0 14px}
+
+/* ======================= WEB ======================= */
+body.w{width:1440px;height:900px;background:var(--bg);font-size:13.5px;display:flex}
+.w .side{width:248px;flex:none;background:var(--g900);color:#CFE3D8;display:flex;flex-direction:column;padding:18px 14px}
+.w .brand{display:flex;align-items:center;gap:10px;padding:2px 8px 18px}
+.w .brand .logo{width:38px;height:38px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center}
+.w .brand b{color:#fff;font-size:16px;letter-spacing:.3px;display:block}
+.w .brand span{font-size:11px;color:#8FB8A2}
+.w .navg{font:600 10.5px "BVP";letter-spacing:.8px;text-transform:uppercase;color:#7FA690;padding:14px 10px 6px}
+.w .nav{display:flex;align-items:center;gap:11px;height:38px;padding:0 10px;border-radius:9px;font:500 13.5px "BVP";color:#CFE3D8}
+.w .nav .i{width:19px;height:19px;color:#9EC4AF}
+.w .nav.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+.w .nav.on .i{color:#fff}
+.w .nav .cnt{margin-left:auto;font:700 11px "BVP";background:rgba(255,255,255,.14);color:#fff;border-radius:99px;padding:2px 8px}
+.w .nav .cnt.hot{background:#E8A33A;color:#2B1A00}
+.w .side .foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
+.w .mainw{flex:1;display:flex;flex-direction:column;min-width:0}
+.w .top{height:64px;flex:none;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 28px}
+.w .top .search{width:380px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:flex;align-items:center;gap:10px;padding:0 12px;color:var(--ink4)}
+.w .top .search .i{width:18px;height:18px;color:var(--ink3)}
+.w .top .kbd{margin-left:auto;font:600 11px "BVP";border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink3);background:#fff}
+.w .tbtn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;background:#fff}
+.w .tbtn .i{width:19px;height:19px;color:var(--ink2)}
+.w .tbtn .badge{position:absolute;top:-5px;right:-5px;background:var(--bad);color:#fff;font:700 10px/18px "BVP";min-width:18px;height:18px;border-radius:9px;text-align:center;border:2px solid #fff}
+.w .avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 14px "BVP";color:#fff;background:var(--g600);flex:none}
+.w .content{flex:1;overflow:hidden;padding:22px 28px}
+.input .ph{color:var(--ink4)}
+.w .content>.ph{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.w .content>.ph h1{font-size:22px;font-weight:700;letter-spacing:-.2px}
+.w .crumb{font-size:12.5px;color:var(--ink3);margin-bottom:4px;display:flex;gap:6px;align-items:center}
+.w .crumb .i{width:14px;height:14px}
+.w .kpi{padding:16px 18px}
+.w .kpi .lbl{font:500 12.5px "BVP";color:var(--ink3);display:flex;align-items:center;gap:8px}
+.w .kpi .ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.w .kpi .ico .i{width:18px;height:18px}
+.w .kpi .val{font:700 25px "BVP";margin-top:10px;letter-spacing:-.3px}
+.w .kpi .val small{font-size:13px;font-weight:600;color:var(--ink3);margin-left:3px}
+.w .kpi .delta{font:600 12px "BVP";margin-top:6px;display:flex;align-items:center;gap:4px}
+.w .kpi .delta .i{width:14px;height:14px}
+.up{color:var(--ok)} .down{color:var(--bad)}
+.grid{display:grid;gap:16px}
+.grid>*{min-width:0}
+/* table */
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:left;font:600 11.5px "BVP";color:var(--ink3);text-transform:uppercase;letter-spacing:.4px;background:#F8FAF9;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:11px 14px;border-bottom:1px solid var(--line2);white-space:nowrap;vertical-align:middle}
+table.t tr.sel td{background:#F3F9F5}
+table.t td.r,table.t th.r{text-align:right}
+table.t td.c,table.t th.c{text-align:center}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs .tb{padding:10px 14px;font:600 13px "BVP";color:var(--ink3);border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;gap:7px;align-items:center}
+.tabs .tb.on{color:var(--g700);border-color:var(--g700)}
+.tabs .tb .n{font:700 11px "BVP";background:var(--line2);color:var(--ink2);border-radius:99px;padding:1px 7px}
+.tabs .tb.on .n{background:var(--g100);color:var(--g800)}
+.sel-in{height:36px;border:1px solid var(--line);border-radius:9px;background:#fff;display:inline-flex;align-items:center;gap:8px;padding:0 12px;font:500 13px "BVP";color:var(--ink2);white-space:nowrap}
+.sel-in .i{width:16px;height:16px;color:var(--ink3)}
+.pg{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:12.5px;color:var(--ink3)}
+.pg .pgs{display:flex;gap:4px}
+.pg .pgs span{min-width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--ink2);background:#fff}
+.pg .pgs span.on{background:var(--g700);color:#fff;border-color:var(--g700)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink2);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.ai-tag{display:inline-flex;align-items:center;gap:6px;font:700 11px "BVP";letter-spacing:.3px;color:var(--ai);background:var(--aibg);border:1px solid var(--ailine);border-radius:6px;padding:3px 8px;text-transform:uppercase}
+.ai-tag .i{width:14px;height:14px}
+.hu-tag{display:inline-flex;align-items:center;gap:6px;font:700 11px "BVP";letter-spacing:.3px;color:var(--g800);background:var(--g100);border:1px solid var(--g200);border-radius:6px;padding:3px 8px;text-transform:uppercase}
+.hu-tag .i{width:14px;height:14px}
+.mini-av{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 11px "BVP";color:#fff;flex:none}

@@ -1,0 +1,8 @@
+import { patch, post } from '../../../api/client';
+import { useAct } from '../../../api/hooks';
+import { Alert, Area, Btn, Check, Field, Inp, Modal, Uploader, useForm } from '../../../components/ui';
+
+export function MaterialModal({ x, onClose }: { x?: any; onClose: () => void }) {
+  const f = useForm({ code: x?.code ?? 'NVL-', name: x?.name ?? '', unit: x?.unit ?? 'kg', spec: x?.spec ?? '', isAdditive: !!x?.isAdditive, qcInbound: !!x?.qcInbound, files: (x?.files ?? []) as string[] }), { busy, run } = useAct();
+  return <Modal title={x ? `Sửa ${x.code}` : 'Thêm nguyên liệu'} onClose={onClose} foot={<><Btn onClick={onClose}>Hủy</Btn><Btn kind="p" busy={busy} onClick={async () => { const { code, unit, ...b } = f.v; if (await run(() => (x ? patch(`/items/materials/${x._id}`, b) : post('/items/materials', { code, unit, ...b })), 'Đã lưu')) onClose(); }}>Lưu</Btn></>}><div className="fgrid"><Field label="Mã" req><Inp {...f.bind('code')} disabled={!!x} /></Field><Field label="Đơn vị" req><Inp {...f.bind('unit')} disabled={!!x} /></Field><Field label="Tên nguyên liệu" req full><Inp {...f.bind('name')} /></Field><Field label="Quy cách / tiêu chuẩn đầu vào" full><Area rows={2} {...f.bind('spec')} /></Field><div><Check on={f.v.isAdditive} onChange={(v) => f.set('isAdditive', v)}>Là phụ gia (dung sai cân riêng)</Check></div><div><Check on={f.v.qcInbound} onChange={(v) => f.set('qcInbound', v)}>PTN kiểm tra khi nhập kho</Check></div><Field label="Tài liệu COA" full><Uploader {...f.bind('files')} /></Field><div className="full"><Alert>Nguyên liệu mới được chuyển cho Kế toán kho khai báo mức tồn an toàn, nhà cung cấp.</Alert></div></div></Modal>;
+}

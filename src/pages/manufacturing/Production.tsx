@@ -1,0 +1,12 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { qs } from '../../api/client';
+import { useGet } from '../../api/hooks';
+import { Bar, Card, Chip, Inp, Page, Pager, Search, St, Table, Tabs } from '../../components/ui';
+import { date, ton } from '../../lib/format';
+import { MO } from '../../lib/status';
+
+export default function Production() {
+  const nav = useNavigate(), [st, setSt] = useState('CHO_CAP_NVL,SAN_SANG,DANG_SX,CHO_DONG'), [q, setQ] = useState(''), [d, setD] = useState(''), [page, setPage] = useState(1), list = useGet(`/production/orders${qs({ status: st, q, from: d, to: d, page, limit: 25 })}`, { keep: true, refetchInterval: 60_000 });
+  return <Page crumb={['Sản xuất', 'Lệnh sản xuất']} title="Lệnh sản xuất"><Card pad={false}><Tabs value={st} onChange={(k) => { setSt(k); setPage(1); }} tabs={[{ k: 'CHO_CAP_NVL,SAN_SANG,DANG_SX,CHO_DONG', label: 'Đang mở' }, ...Object.entries(MO).map(([k, v]) => ({ k, label: v[0] })), { k: '', label: 'Tất cả' }]} /><div className="filters"><Search value={q} onChange={(v) => { setQ(v); setPage(1); }} ph="Số lệnh, mã sản phẩm…" /><Inp sm type="date" style={{ width: 150 }} value={d} onChange={setD} /></div><Table rows={list.data?.items} q={list} onRow={(o: any) => nav(`/production/${o._id}`)} empty="Không có lệnh sản xuất" emptyIcon="clipboard" cols={[{ h: 'Lệnh', cell: (o: any) => <><b>{o.code}</b><div className="sub">{o.planCode}</div></> }, { h: 'Ngày', cell: (o: any) => date(o.date) }, { h: 'Sản phẩm', cell: (o: any) => <>{o.productName}<div className="sub">{o.productCode} · {o.formulaSnapshot.formulaCode} v{o.formulaSnapshot.version}</div></> }, { h: 'Kế hoạch', cell: (o: any) => `${o.batchCount} mẻ · ${ton(o.plannedKg)} t` }, { h: 'Tiến độ', cell: (o: any) => <div className="row gap8"><div style={{ width: 90 }}><Bar parts={[[(o.progress.received / o.progress.total) * 100, 'var(--g600)'], [((o.progress.done - o.progress.received) / o.progress.total) * 100, 'var(--warn)']]} /></div>{o.progress.done}/{o.progress.total}</div> }, { h: 'Cần xử lý', cell: (o: any) => <div className="row gap6">{o.progress.waitQc > 0 && <Chip tone="warn">{o.progress.waitQc} chờ KCS</Chip>}{o.progress.waitReceive > 0 && <Chip tone="g">{o.progress.waitReceive} chờ nhập kho</Chip>}{o.progress.failed > 0 && <Chip tone="bad">{o.progress.failed} giữ lại</Chip>}</div> }, { h: 'Trạng thái', cell: (o: any) => <St m={MO} v={o.status} /> }]} />{list.data && <Pager page={page} limit={25} total={list.data.total} onPage={setPage} />}</Card></Page>;
+}

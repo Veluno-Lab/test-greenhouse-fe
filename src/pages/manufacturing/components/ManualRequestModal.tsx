@@ -1,0 +1,10 @@
+import { useState } from 'react';
+import { post } from '../../../api/client';
+import { useAct, useGet } from '../../../api/hooks';
+import { Btn, Icon, Inp, Modal, NumInp, Sel } from '../../../components/ui';
+import { dayjs, iso } from '../../../lib/format';
+
+export function ManualRequestModal({ onClose }: { onClose: () => void }) {
+  const items = useGet('/items?limit=500&status=active'), { busy, run } = useAct(), [rows, setRows] = useState<any[]>([{ itemId: '', qty: undefined, needDate: iso(dayjs().add(2, 'day')), note: '' }]), all = (items.data?.items ?? []).filter((i: any) => i.type !== 'TP'), set = (i: number, o: object) => setRows(rows.map((r, j) => (j === i ? { ...r, ...o } : r)));
+  return <Modal size="lg" title="Yêu cầu bổ sung vật tư" onClose={onClose} foot={<><Btn onClick={onClose}>Hủy</Btn><Btn kind="p" busy={busy} onClick={async () => { if (await run(() => post('/material-requests', { lines: rows.filter((r) => r.itemId && r.qty).map((r) => ({ itemId: r.itemId, qty: r.qty, needDate: r.needDate, ...(r.note ? { note: r.note } : {}) })) }), 'Đã gửi yêu cầu')) onClose(); }}>Gửi yêu cầu</Btn></>}><div className="col gap8">{rows.map((r, i) => <div key={i} className="grid" style={{ gridTemplateColumns: '2fr 1fr 1fr 1.4fr auto', gap: 8, alignItems: 'center' }}><Sel sm value={r.itemId} onChange={(v) => set(i, { itemId: v })} ph="Vật tư…" opts={all.map((x: any) => [x._id, `${x.code} · ${x.name}`])} /><NumInp sm dec={3} suf={all.find((x: any) => x._id === r.itemId)?.unit} value={r.qty} onChange={(v) => set(i, { qty: v })} /><Inp sm type="date" min={iso()} value={r.needDate} onChange={(v) => set(i, { needDate: v })} /><Inp sm value={r.note} placeholder="Ghi chú" onChange={(v) => set(i, { note: v })} /><button className="lnk d" onClick={() => setRows(rows.filter((_, j) => j !== i))}><Icon n="trash" size={16} /></button></div>)}<Btn sm icon="plus" style={{ alignSelf: 'flex-start' }} onClick={() => setRows([...rows, { itemId: '', needDate: iso(dayjs().add(2, 'day')), note: '' }])}>Thêm vật tư</Btn></div></Modal>;
+}

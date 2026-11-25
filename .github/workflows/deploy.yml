@@ -1,0 +1,31 @@
+name: Build and deploy (DEV)
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+concurrency: { group: deploy-fe, cancel-in-progress: false }
+permissions: { contents: read }
+env:
+  REGISTRY: 192.168.1.21:30500
+  IMAGE: greenhouse-fe
+  NAMESPACE: greenhouse
+  KUBECONFIG: /etc/rancher/k3s/k3s.yaml
+jobs:
+  build-and-deploy:
+    runs-on: [self-hosted, dev-server]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (typecheck + build)
+        run: |
+          set -euo pipefail
+          TAG="dev-${GITHUB_SHA::7}"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          docker build --target runtime -t "$REGISTRY/$IMAGE:$TAG" -t "$REGISTRY/$IMAGE:dev" .
+      - name: Push image
+        run: |
+          docker push "$REGISTRY/$IMAGE:$TAG"
+          docker push "$REGISTRY/$IMAGE:dev"
+      - name: Deploy (Helm)
+        run: helm upgrade --install greenhouse-fe deploy/chart -n "$NAMESPACE" --create-namespace --set image.tag="$TAG" --wait --timeout 8m
+      - name: Diagnose
+        if: failure()
+        run: kubectl -n "$NAMESPACE" get pods; kubectl -n "$NAMESPACE" logs deploy/greenhouse-fe --tail=80 || true

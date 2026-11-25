@@ -1,0 +1,8 @@
+import { patch } from '../../../api/client';
+import { useAct, useGet } from '../../../api/hooks';
+import { Btn, Field, Inp, Modal, NumInp, Sel, useForm } from '../../../components/ui';
+
+export function StockInfoModal({ i, onClose }: { i: any; onClose: () => void }) {
+  const sup = useGet<any[]>('/suppliers'), { busy, run } = useAct(), f = useForm({ safetyStock: i.safetyStock as number | undefined, moq: i.moq as number | undefined, packSize: i.packSize as number | undefined, supplierId: i.supplierId?._id ?? '', altUnit: i.altUnit ?? '', altFactor: i.altFactor as number | undefined, lastPrice: i.lastPrice as number | undefined });
+  return <Modal title={`Thông tin kho · ${i.code}`} onClose={onClose} foot={<><Btn onClick={onClose}>Hủy</Btn><Btn kind="p" busy={busy} onClick={async () => { const b = Object.fromEntries(Object.entries(f.v).filter(([, v]) => v !== '' && v !== undefined)); if (await run(() => patch(`/items/${i._id}/stock-info`, b), 'Đã lưu')) onClose(); }}>Lưu</Btn></>}><div className="fgrid"><Field label="Tồn an toàn"><NumInp dec={3} suf={i.unit} {...f.bind('safetyStock')} /></Field><Field label="Nhà cung cấp mặc định"><Sel {...f.bind('supplierId')} ph="Chọn…" opts={(sup.data ?? []).map((s) => [s._id, s.name])} /></Field><Field label="MOQ"><NumInp dec={3} suf={i.unit} {...f.bind('moq')} /></Field><Field label="Quy cách đóng gói"><NumInp dec={3} suf={i.unit} {...f.bind('packSize')} /></Field><Field label="Đơn vị nhập khác" hint="Ví dụ: tấn, bao"><Inp {...f.bind('altUnit')} /></Field><Field label="Hệ số quy đổi"><NumInp dec={6} suf={i.unit} {...f.bind('altFactor')} /></Field><Field label="Giá nhập gần nhất"><NumInp suf={`đ/${i.unit}`} {...f.bind('lastPrice')} /></Field></div></Modal>;
+}
