@@ -23,7 +23,6 @@ export function Login() {
     <div className="row" style={{ margin: '18px 0', justifyContent: 'flex-end' }}><Link className="sb" style={{ textDecoration: 'none', fontSize: 14 }} to="/forgot-password">Quên mật khẩu?</Link></div>
     {s.err && <div style={{ marginBottom: 14 }}><Alert tone="bad">{s.err}</Alert></div>}
     <Btn kind="p" lg block type="submit" busy={s.busy} disabled={!u || !p}>Đăng nhập <Icon n="arrowR" /></Btn>
-    <div className="card" style={{ marginTop: 22, padding: '12px 14px', background: 'var(--g50)', borderColor: 'var(--g200)', boxShadow: 'none' }}><div className="row gap10"><Icon n="shield" color="var(--g700)" /><span className="sm" style={{ color: 'var(--g900)' }}>Phân quyền theo vai trò. Tài khoản tạm khóa 15 phút khi nhập sai 5 lần.</span></div></div>
   </form></Shell>;
 }
 export function ForgotPassword() {
