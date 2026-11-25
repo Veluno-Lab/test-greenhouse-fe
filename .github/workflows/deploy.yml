@@ -25,7 +25,10 @@ jobs:
           docker push "$REGISTRY/$IMAGE:$TAG"
           docker push "$REGISTRY/$IMAGE:dev"
       - name: Deploy (Helm)
-        run: helm upgrade --install greenhouse-fe deploy/chart -n "$NAMESPACE" --create-namespace --set image.tag="$TAG" --wait --timeout 8m
+        run: |
+          set -euo pipefail
+          helm upgrade --install greenhouse-fe deploy/chart -n "$NAMESPACE" --create-namespace --set image.tag="$TAG"
+          kubectl -n "$NAMESPACE" rollout status deploy/greenhouse-fe --timeout=5m
       - name: Diagnose
         if: failure()
         run: kubectl -n "$NAMESPACE" get pods; kubectl -n "$NAMESPACE" logs deploy/greenhouse-fe --tail=80 || true
