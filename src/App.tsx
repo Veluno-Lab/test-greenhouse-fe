@@ -1,12 +1,13 @@
-import { Component, ComponentType, lazy, ReactNode, Suspense } from 'react';
+import { Component, ComponentType, ReactNode, Suspense } from 'react';
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useSession } from './api/session';
 import Layout from './components/Layout';
 import { Btn, Empty, Loading, Toasts } from './components/ui';
+import { lazyPage } from './lib/lazyPage';
 import { homeOf } from './lib/nav';
 import { ChangePassword, ForgotPassword, Login, ResetPassword } from './pages/auth';
 
-const L = (f: () => Promise<{ default: ComponentType }>) => lazy(f);
+const L = lazyPage;
 /** [đường dẫn, quyền cần có (một trong), trang] */
 const ROUTES: [string, string[] | null, ComponentType][] = [
   ['/dashboard', ['report.exec'], L(() => import('./pages/reports/Dashboard'))], ['/kpi', ['kpi.read'], L(() => import('./pages/reports/Kpi'))], ['/approvals', ['approval.read'], L(() => import('./pages/system/Approvals'))],
@@ -24,7 +25,8 @@ class Boundary extends Component<{ children: ReactNode; k: string }, { err: bool
   state = { err: false, k: this.props.k };
   static getDerivedStateFromError() { return { err: true }; }
   static getDerivedStateFromProps(p: { k: string }, s: { k: string }) { return p.k !== s.k ? { err: false, k: p.k } : null; }
-  render() { return this.state.err ? <Empty icon="alert">Màn hình gặp lỗi.<Btn sm onClick={() => location.reload()}>Tải lại trang</Btn></Empty> : this.props.children; }
+  componentDidCatch(e: Error) { console.error('Lỗi màn hình', this.props.k, e); }
+  render() { return this.state.err ? <Empty icon="alert">Không tải được màn hình.<Btn sm onClick={() => location.reload()}>Tải lại trang</Btn></Empty> : this.props.children; }
 }
 export default function App() {
   const { user, ready, can } = useSession(), loc = useLocation();
