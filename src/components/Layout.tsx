@@ -63,7 +63,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return <div className="w">
     {open && <button className="scrim" aria-label="Đóng menu" onClick={() => setOpen(false)} />}
     <aside className={`side${open ? ' open' : ''}`}>
-      <Link to="/" className="brand"><div className="logo"><Logo /></div><div><b>GREEN HOUSE</b><span>Hệ thống quản trị ERP</span></div></Link>
+      <Link to="/" className="brand"><div className="logo"><Logo size={32} /></div><div><b>GREEN HOUSE</b><span>Hệ thống quản trị ERP</span></div></Link>
       {groups.map(([g, items]) => <nav key={g} aria-label={g}><div className="navg">{g}</div>{items.map((i) => { const n = i.count ? counts[i.count] : i.to === '/cart' ? cart.data?.items?.length ?? 0 : 0; return <NavLink key={i.to} to={i.to} className={`nav${active === i.to ? ' on' : ''}`}><Icon n={i.icon} />{i.label}{n > 0 && <span className={`cnt${i.count ? ' hot' : ''}`}>{n}</span>}</NavLink>; })}</nav>)}
       <div className="foot"><Link to="/notifications" className="nav"><Icon n="bell" />Thông báo</Link><button className="nav" onClick={() => void logout()}><Icon n="logout" />Đăng xuất</button></div>
     </aside>

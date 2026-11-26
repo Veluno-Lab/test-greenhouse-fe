@@ -14,7 +14,7 @@ a{color:var(--g700)}
 
 /* Menu trái: nền trắng, chữ xanh lá */
 .w .side{background:#fff;color:var(--g700);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;min-height:0;overflow-y:auto;scrollbar-width:thin}
-.w .brand{text-decoration:none} .w .brand .logo{background:var(--g100)} .w .brand b{color:var(--g800)} .w .brand span{color:var(--ink3)}
+.w .brand{text-decoration:none} .w .brand .logo{background:#fff;border:1px solid var(--line)} .w .brand b{color:var(--g800)} .w .brand span{color:var(--ink3)}
 .w .navg{color:var(--ink4)}
 .w .nav{color:var(--g700);flex:none;border:0;background:none;width:100%;text-align:left}
 .w .nav .i{color:var(--g600)} .w .side a.nav:hover{background:var(--g50)}

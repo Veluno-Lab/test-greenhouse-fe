@@ -10,7 +10,7 @@ export type { IconName };
 export function Icon({ n, size, sw = 1.8, color, style }: { n: IconName | string; size?: number; sw?: number; color?: string; style?: CSSProperties }) {
   return <span className="i" style={{ ...(size ? { width: size, height: size } : {}), color, ...style }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden dangerouslySetInnerHTML={{ __html: ICONS[n as IconName] ?? '' }} /></span>;
 }
-export const Logo = ({ size = 28 }: { size?: number }) => <img src="/favicon.svg" width={size} height={size} alt="" />;
+export const Logo = ({ size = 28 }: { size?: number }) => <img src="/logo-mark.png" width={size} height={size} alt="GREEN HOUSE" style={{ objectFit: 'contain' }} />;
 
 /* ---- nút, chip ---- */
 export function Btn({ kind = 's', icon, children, sm, lg, block, busy, ...p }: { kind?: 'p' | 's' | 'g' | 'd' | 'w'; icon?: IconName; sm?: boolean; lg?: boolean; block?: boolean; busy?: boolean } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
