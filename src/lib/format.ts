@@ -20,6 +20,6 @@ export const weekKey = (d: dayjs.ConfigType = undefined) => `${dayjs(d).isoWeekY
 export const weekStart = (k: string) => dayjs(`${k.slice(0, 4)}-01-04`).isoWeek(Number(k.slice(-2))).startOf('isoWeek');
 export const weekLabel = (k: string) => { const s = weekStart(k); return `Tuần ${Number(k.slice(-2))} · ${s.format('DD/MM')} – ${s.add(6, 'day').format('DD/MM/YYYY')}`; };
 export const initials = (n = '') => n.split(' ').filter(Boolean).slice(-2).map((x) => x[0]).join('').toUpperCase();
-const COLORS = ['#0B3F25', '#1F7A4C', '#8A5A1C', '#36536B', '#5E6E7E', '#7A3E3E', '#4A5560'];
+const COLORS = ['var(--g900)', 'var(--g600)', '#8A5A1C', '#36536B', '#5E6E7E', '#7A3E3E', '#4A5560'];
 export const colorOf = (s = '') => COLORS[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
 export const WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];

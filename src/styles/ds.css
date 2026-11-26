@@ -45,7 +45,7 @@ body{background:var(--bg);overflow:hidden}
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;font:600 14px "BVP";border:1px solid transparent;white-space:nowrap}
 .btn .i{width:18px;height:18px}
-.btn-p{background:var(--g700);color:#fff;box-shadow:0 1px 2px rgba(25,102,63,.3)}
+.btn-p{background:var(--g700);color:#fff;box-shadow:0 1px 2px color-mix(in srgb,var(--g700) 30%,transparent)}
 .btn-s{background:#fff;color:var(--ink);border-color:var(--line)}
 .btn-g{background:var(--g100);color:var(--g800)}
 .btn-ai{background:var(--ai);color:#fff}
@@ -75,7 +75,7 @@ body{background:var(--bg);overflow:hidden}
 .field label{font:600 13px "BVP";color:var(--ink2)}
 .input{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px;color:var(--ink)}
 .input .i{color:var(--ink3);width:20px;height:20px}
-.input.focus{border-color:var(--g600);box-shadow:0 0 0 3px rgba(31,122,76,.15)}
+.input.focus{border-color:var(--g600);box-shadow:0 0 0 3px color-mix(in srgb,var(--g600) 15%,transparent)}
 .input .ph{color:var(--ink4)}
 .check{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--ink4);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .check.on{background:var(--g700);border-color:var(--g700);color:#fff}

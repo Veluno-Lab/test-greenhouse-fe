@@ -7,7 +7,7 @@ import { Alert, Bar, Card, Chip, Icon, Kpi, Page, Person, Q, Seg, Table } from '
 import { dayjs, num, short, shortStr, ton } from '../../lib/format';
 
 type P = 'week' | 'month' | 'quarter';
-const ST: [string, string, string][] = [['Chờ KT duyệt', 'CHO_KE_TOAN,CAN_BO_SUNG,CHO_BGD', '#B45309'], ['Chờ sản xuất', 'CHO_SAN_XUAT', '#2563EB'], ['Sẵn sàng giao', 'SAN_SANG_GIAO', '#2F9361'], ['Đang giao', 'DANG_GIAO,DA_GIAO', '#C8892B'], ['Hoàn thành', 'HOAN_THANH', '#A3ACB4']];
+const ST: [string, string, string][] = [['Chờ KT duyệt', 'CHO_KE_TOAN,CAN_BO_SUNG,CHO_BGD', '#B45309'], ['Chờ sản xuất', 'CHO_SAN_XUAT', '#2563EB'], ['Sẵn sàng giao', 'SAN_SANG_GIAO', 'var(--g500)'], ['Đang giao', 'DANG_GIAO,DA_GIAO', '#C8892B'], ['Hoàn thành', 'HOAN_THANH', '#A3ACB4']];
 export default function Dashboard() {
   const [period, setPeriod] = useState<P>('month'), { can } = useSession(), q = useGet(`/reports/executive?period=${period}`, { keep: true, refetchInterval: 120_000 });
   const now = dayjs(), name = { week: `Tuần ${now.isoWeek()}`, month: `Tháng ${now.format('MM/YYYY')}`, quarter: `Quý ${Math.floor(now.month() / 3) + 1}` };
@@ -30,7 +30,7 @@ export default function Dashboard() {
           <Kpi icon="stamp" label="Chờ tôi phê duyệt" value={d.approvalsWaiting} sub={<>Mở trung tâm phê duyệt <Icon n="arrowR" /></>} tone="up" to="/approvals" />
         </div>
         <div className="grid g-main">
-          {d.debt && <Card title="Doanh số giao hàng theo tuần (triệu đ)" extra={<Legend items={[['Thực tế', '#1F7A4C'], ['Kế hoạch', '#BFDCCB']]} />}><BarChart labels={d.revenueByWeek.map((w: any) => w.week)} series={[d.revenueByWeek.map((w: any) => w.actual / 1e6), d.revenueByWeek.map((w: any) => w.plan / 1e6)]} names={['Thực tế', 'Kế hoạch']} colors={['#1F7A4C', '#BFDCCB']} fmt={(v) => num(v, 0)} /></Card>}
+          {d.debt && <Card title="Doanh số giao hàng theo tuần (triệu đ)" extra={<Legend items={[['Thực tế', 'var(--g600)'], ['Kế hoạch', 'var(--g200)']]} />}><BarChart labels={d.revenueByWeek.map((w: any) => w.week)} series={[d.revenueByWeek.map((w: any) => w.actual / 1e6), d.revenueByWeek.map((w: any) => w.plan / 1e6)]} names={['Thực tế', 'Kế hoạch']} colors={['var(--g600)', 'var(--g200)']} fmt={(v) => num(v, 0)} /></Card>}
           {p && <Card title={`Sản xuất theo dòng sản phẩm – tuần ${Number(p.week.slice(-2))} (tấn)`} extra={<Legend items={[['Thực tế', '#2563EB'], ['Kế hoạch', '#C8DAFD']]} />}><BarChart w={520} labels={p.byLine.map((l: any) => l.name.replace('Vữa xây và vữa trát', 'Vữa xây, trát'))} series={[p.byLine.map((l: any) => l.actualKg / 1000), p.byLine.map((l: any) => l.plannedKg / 1000)]} names={['Thực tế', 'Kế hoạch']} colors={['#2563EB', '#C8DAFD']} /></Card>}
         </div>
         <div className="grid g3">

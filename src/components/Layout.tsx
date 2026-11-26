@@ -5,7 +5,7 @@ import { useAct, useGet } from '../api/hooks';
 import { useSession } from '../api/session';
 import { colorOf, dt, initials } from '../lib/format';
 import { navFor } from '../lib/nav';
-import { setTheme, Theme, THEME_LABEL, useTheme } from '../lib/theme';
+import { setTheme, THEME_DOT, THEME_LABEL, THEMES, useTheme } from '../lib/theme';
 import { Icon, IconName, Logo, Toasts } from './ui';
 
 type Hit = { to: string; icon: IconName; a: string; b?: string };
@@ -49,7 +49,7 @@ function ThemeButton() {
   const theme = useTheme(), [open, setOpen] = useState(false), ref = useRef<HTMLDivElement>(null);
   useEffect(() => { const f = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); }; document.addEventListener('mousedown', f); return () => document.removeEventListener('mousedown', f); }, []);
   return <div ref={ref} style={{ position: 'relative' }}><button className="tbtn themebtn" aria-label="Đổi giao diện" title="Đổi giao diện" aria-expanded={open} onClick={() => setOpen(!open)}><Icon n="palette" /></button>
-    {open && <div className="pop r" style={{ width: 230 }}>{(Object.keys(THEME_LABEL) as Theme[]).map((t) => <button key={t} className="it" style={MENU_BTN} onClick={() => { setTheme(t); setOpen(false); }}><span className="dot" style={{ width: 14, height: 14, background: t === 'black' ? '#000' : 'var(--g700)' }} /><span className="grow" style={{ textAlign: 'left' }}>{THEME_LABEL[t]}</span>{theme === t && <Icon n="check" size={16} />}</button>)}</div>}</div>;
+    {open && <div className="pop r" style={{ width: 250 }}>{THEMES.map((t) => <button key={t} className="it" style={MENU_BTN} onClick={() => { setTheme(t); setOpen(false); }}><span className="dot" style={{ width: 14, height: 14, background: THEME_DOT[t] }} /><span className="grow" style={{ textAlign: 'left' }}>{THEME_LABEL[t]}</span>{theme === t && <Icon n="check" size={16} />}</button>)}</div>}</div>;
 }
 const MENU_BTN = { border: 0, background: 'none', width: '100%' } as const;
 export default function Layout({ children }: { children: ReactNode }) {
@@ -70,7 +70,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     <div className="mainw">
       <header className="top"><button className="tbtn hamb" aria-label="Menu" onClick={() => setOpen(true)}><Icon n="sliders" /></button><GlobalSearch /><div style={{ flex: 1 }} /><ThemeButton /><Bell />
         <div ref={box} style={{ position: 'relative' }}><button className="userbox" onClick={() => setMenu(!menu)}><span className="avatar" style={{ background: colorOf(user!.name) }}>{initials(user!.name)}</span><span className="nm"><span className="sb" style={{ fontSize: 13.5, display: 'block' }}>{user!.name}</span><span className="xs muted">{user!.roleNames.join(' · ')}</span></span><Icon n="chevD" size={16} color="var(--ink3)" /></button>
-          {menu && <div className="pop r" style={{ width: 220 }}><Link className="it" to="/change-password"><Icon n="lock" />Đổi mật khẩu</Link><button className="it" style={MENU_BTN} onClick={() => setTheme(theme === 'black' ? 'green' : 'black')}><Icon n="palette" />{theme === 'black' ? 'Chuyển sang chữ xanh' : 'Chuyển sang chữ đen'}</button><button className="it" style={{ border: 0, background: 'none', width: '100%' }} onClick={() => void logout()}><Icon n="logout" />Đăng xuất</button></div>}</div>
+          {menu && <div className="pop r" style={{ width: 220 }}><Link className="it" to="/change-password"><Icon n="lock" />Đổi mật khẩu</Link>{THEMES.map((t) => <button key={t} className="it" style={MENU_BTN} onClick={() => setTheme(t)}><span className="dot" style={{ width: 12, height: 12, background: THEME_DOT[t] }} /><span className="grow" style={{ textAlign: 'left' }}>{THEME_LABEL[t]}</span>{theme === t && <Icon n="check" size={16} />}</button>)}<button className="it" style={{ border: 0, background: 'none', width: '100%' }} onClick={() => void logout()}><Icon n="logout" />Đăng xuất</button></div>}</div>
       </header>
       <main className="content">{children}</main>
     </div>

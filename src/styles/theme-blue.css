@@ -1,0 +1,7 @@
+/* Theme xanh dương theo logo đối tác (#0061EC). Chữ đen lấy từ theme-black.css; xanh lá giữ cho trạng thái "đạt". */
+[data-theme="blue"]{
+  --g900:#002A6B; --g800:#003A94; --g700:#0052CC; --g600:#0061EC; --g500:#2F7FF2;
+  --g200:#BBD3FB; --g100:#E2ECFD; --g50:#F2F7FF;
+  --info:#0E7490; --infobg:#E1F3F7;
+  --bg:#F3F6FA; --line:#DFE6EE; --line2:#ECF1F6;
+}

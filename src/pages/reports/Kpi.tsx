@@ -8,7 +8,7 @@ import { dayjs, num, short, shortStr, vnd } from '../../lib/format';
 import { RANK } from '../../lib/status';
 import { TargetsModal } from './components/TargetsModal';
 
-const COL = ['#1F7A4C', '#C8892B', '#2563EB', '#7A3E3E', '#5E6E7E'];
+const COL = ['var(--g600)', '#C8892B', '#2563EB', '#7A3E3E', '#5E6E7E'];
 export default function Kpi() {
   const [month, setMonth] = useState(dayjs().format('YYYY-MM')), [open, setOpen] = useState(false), { can, is } = useSession(), q = useGet(`/reports/kpi?month=${month}`, { keep: true });
   const mine = is('SALES') && !is('BOD_OPS', 'BOD_SALES');
