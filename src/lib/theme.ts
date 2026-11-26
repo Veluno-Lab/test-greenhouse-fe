@@ -1,13 +1,13 @@
 import { useSyncExternalStore } from 'react';
 
-/** black = mặc định: chữ đen, nút và logo màu xanh lá; green = chữ menu / liên kết màu xanh lá;
- *  blue = chữ đen, màu chủ đạo xanh dương theo logo đối tác. */
+/** blue = mặc định: chữ đen, màu chủ đạo xanh dương theo logo đối tác;
+ *  black = chữ đen, nút màu xanh lá; green = chữ menu / liên kết màu xanh lá. */
 export type Theme = 'black' | 'green' | 'blue';
-export const THEMES: Theme[] = ['black', 'green', 'blue'];
-export const THEME_LABEL: Record<Theme, string> = { black: 'Chữ đen (mặc định)', green: 'Chữ xanh lá', blue: 'Xanh dương theo logo' };
+export const THEMES: Theme[] = ['blue', 'black', 'green'];
+export const THEME_LABEL: Record<Theme, string> = { blue: 'Xanh dương (mặc định)', black: 'Xanh lá – chữ đen', green: 'Xanh lá – chữ xanh' };
 export const THEME_DOT: Record<Theme, string> = { black: '#000', green: '#19663F', blue: '#0061EC' };
 const KEY = 'gh.theme', subs = new Set<() => void>();
-const load = (): Theme => { try { const v = localStorage.getItem(KEY) as Theme; return THEMES.includes(v) ? v : 'black'; } catch { return 'black'; } };
+const load = (): Theme => { try { const v = localStorage.getItem(KEY) as Theme; return THEMES.includes(v) ? v : 'blue'; } catch { return 'blue'; } };
 let current = load();
 const apply = () => { document.documentElement.dataset.theme = current; };
 apply();
