@@ -1,7 +1,15 @@
-/* Theme xanh dương theo logo đối tác (#0061EC). Chữ đen lấy từ theme-black.css; xanh lá giữ cho trạng thái "đạt". */
+/* Theme xanh dương theo logo đối tác (#0061EC) – mặc định.
+   Chữ xanh than nhiều tầng (không ép đen tuyền) để giao diện sáng, thoáng; menu xám, mục đang chọn xanh dương.
+   Xanh lá giữ cho trạng thái "đạt". */
 [data-theme="blue"]{
-  --g900:#002A6B; --g800:#003A94; --g700:#0052CC; --g600:#0061EC; --g500:#2F7FF2;
-  --g200:#BBD3FB; --g100:#E2ECFD; --g50:#F2F7FF;
+  --g900:#00337F; --g800:#0047B3; --g700:#0061EC; --g600:#1A73F5; --g500:#4D92F8;
+  --g200:#C2D9FD; --g100:#E6F0FF; --g50:#F3F8FF;
+  --ink:#101828; --ink2:#344054; --ink3:#667085; --ink4:#98A2B3;
+  --line:#E4E9F0; --line2:#F0F3F7; --bg:#F8FAFC;
   --info:#0E7490; --infobg:#E1F3F7;
-  --bg:#F3F6FA; --line:#DFE6EE; --line2:#ECF1F6;
 }
+[data-theme="blue"] .w .nav{color:var(--ink2)}
+[data-theme="blue"] .w .nav .i{color:var(--ink3)}
+[data-theme="blue"] .w .nav.on{color:var(--g700);font-weight:600}
+[data-theme="blue"] .w .nav.on .i{color:var(--g700)}
+[data-theme="blue"] .w .brand b{color:var(--g700)}
