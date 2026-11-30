@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { post } from '../../../api/client';
 import { useAct, useGet } from '../../../api/hooks';
 import { Area, Btn, Check, Field, Inp, Modal, NumInp, Sel, Table, useForm } from '../../../components/ui';
-import { date, num } from '../../../lib/format';
+import { date, num, orderTitle } from '../../../lib/format';
 
 export function ShipModal({ o, onClose }: { o: any; onClose: () => void }) {
   const { busy, run } = useAct(), pk = useGet('/packaging'), [lots, setLots] = useState<Record<string, Record<string, number>>>({}), f = useForm({ carrier: '', plate: '', note: '', pallets: 0 as number | undefined, palletsWithGoods: false, palletItemId: '' });
   const held = (pid: string) => o.schedules.reduce((a: number, s: any) => a + s.lines.filter((l: any) => l.productId === pid).reduce((b: number, l: any) => b + l.reserved, 0), 0);
   const [qty, setQty] = useState<Record<string, number>>(Object.fromEntries(o.items.map((i: any) => [i.productId, held(i.productId)]))), [manual, setManual] = useState(false);
   const submit = async () => { const lines = o.items.filter((i: any) => qty[i.productId] > 0).map((i: any) => ({ productId: i.productId, qty: qty[i.productId], ...(manual ? { lots: Object.entries(lots[i.productId] ?? {}).filter(([, n]) => n > 0).map(([lotNo, n]) => ({ lotNo, qty: n })) } : {}) })); if (await run(() => post(`/orders/${o._id}/shipments`, { lines, carrier: f.v.carrier || undefined, plate: f.v.plate || undefined, note: f.v.note || undefined, pallets: f.v.pallets || undefined, palletsWithGoods: f.v.palletsWithGoods, palletItemId: f.v.palletItemId || undefined }), 'Đã xuất kho đợt giao')) onClose(); };
-  return <Modal size="lg" title={`Xuất kho giao hàng ${o.code}`} onClose={onClose} foot={<><Btn onClick={onClose}>Hủy</Btn><Btn kind="p" icon="truck" busy={busy} onClick={submit}>Xuất kho</Btn></>}><div className="col gap16">
+  return <Modal size="lg" title={`Xuất kho giao hàng ${orderTitle(o.code, o.dealerId?.name)}`} onClose={onClose} foot={<><Btn onClick={onClose}>Hủy</Btn><Btn kind="p" icon="truck" busy={busy} onClick={submit}>Xuất kho</Btn></>}><div className="col gap16">
     <Table cmp rows={o.items} keyOf={(i: any) => i.productId} cols={[{ h: 'Sản phẩm', cell: (i: any) => <><b>{i.name}</b><div className="sub">{i.code}</div></> }, { h: 'Đang giữ', r: true, cell: (i: any) => num(held(i.productId)) }, { h: 'Xuất (bao)', r: true, cell: (i: any) => <NumInp sm style={{ width: 90, marginLeft: 'auto' }} value={qty[i.productId]} err={qty[i.productId] > held(i.productId)} onChange={(n) => setQty({ ...qty, [i.productId]: n ?? 0 })} /> }]} />
     <Check on={manual} onChange={setManual}>Chọn số lô thủ công (mặc định nhập trước xuất trước)</Check>
     {manual && o.items.filter((i: any) => qty[i.productId] > 0).map((i: any) => <div key={i.productId}><b className="sm">{i.code}</b><Table cmp rows={o.lots?.[i.productId] ?? []} keyOf={(l: any) => l.lotNo} cols={[{ h: 'Số lô', cell: (l: any) => l.lotNo }, { h: 'Ngày SX', cell: (l: any) => date(l.producedAt) }, { h: 'Tồn', r: true, cell: (l: any) => num(l.qty) }, { h: 'Xuất', r: true, cell: (l: any) => <NumInp sm style={{ width: 80, marginLeft: 'auto' }} value={lots[i.productId]?.[l.lotNo]} onChange={(n) => setLots({ ...lots, [i.productId]: { ...lots[i.productId], [l.lotNo]: n ?? 0 } })} /> }]} /></div>)}

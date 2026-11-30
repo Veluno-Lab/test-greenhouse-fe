@@ -23,3 +23,6 @@ export const initials = (n = '') => n.split(' ').filter(Boolean).slice(-2).map((
 const COLORS = ['var(--g900)', 'var(--g600)', '#8A5A1C', '#36536B', '#5E6E7E', '#7A3E3E', '#4A5560'];
 export const colorOf = (s = '') => COLORS[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
 export const WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+
+/** Tiêu đề đơn để nhận ra ngay đơn của đại lý nào: "Tên đại lý_Mã đơn". */
+export const orderTitle = (code: string, dealerName?: string) => (dealerName ? `${dealerName}_${code}` : code);

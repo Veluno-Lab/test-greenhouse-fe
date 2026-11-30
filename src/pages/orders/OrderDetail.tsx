@@ -5,14 +5,20 @@ import { useAct, useGet } from '../../api/hooks';
 import { useSession } from '../../api/session';
 import { CreditBlock, LevelChip } from '../../components/blocks';
 import { Alert, Area, Ask, Bar, Btn, Card, Chip, Empty, Field, Icon, Inp, KV, NumInp, Page, Q, Radio, Sel, St, Steps, Table, Timeline } from '../../components/ui';
-import { date, dt, iso, money, num, ton, vnd } from '../../lib/format';
-import { ORDER, PAY, SHIP } from '../../lib/status';
+import { date, dt, iso, money, num, orderTitle, ton, vnd } from '../../lib/format';
+import { DEALER_ORDER, ORDER, PAY, SHIP } from '../../lib/status';
 import { ShipModal } from './components/ShipModal';
 import { ChangeRequestModal } from './components/ChangeRequestModal';
 
 function stepsOf(o: any) {
   const idx = { CHO_KE_TOAN: 1, CAN_BO_SUNG: 1, CHO_BGD: 1, CHO_SAN_XUAT: 2, SAN_SANG_GIAO: 3, DANG_GIAO: 4, DA_GIAO: 5, HOAN_THANH: 6, TU_CHOI: 1, DA_HUY: 1 }[o.status as string] ?? 0, paid = o.paymentStatus === 'DA_THANH_TOAN', bad = ['TU_CHOI', 'DA_HUY'].includes(o.status);
   return ['Đã gửi đơn', 'KT duyệt hạn mức', 'Phân bổ hàng / sản xuất', 'Sẵn sàng giao', 'Xuất kho & giao', 'Xác nhận đã nhận', 'Thanh toán đơn'].map((label, i) => ({ label, sub: i === 0 ? dt(o.submittedAt) : i === 1 && o.approvedAt ? dt(o.approvedAt) : i === 1 && o.status === 'CHO_BGD' ? 'Chờ BGĐ duyệt ngoại lệ' : i === 5 && o.completedAt ? date(o.completedAt) : undefined, s: (bad && i === 1 ? 'bad' : i < idx || (i === 6 && paid) ? 'done' : i === idx && !bad ? 'cur' : '') as 'done' | 'cur' | 'bad' | '' }));
+}
+/** Đại lý: 5 bước rút gọn (Đã hủy hiển thị đỏ ở bước đang dừng). */
+function dealerStepsOf(o: any) {
+  const order = ['CHO_XAC_NHAN', 'DA_NHAN_DON', 'DANG_SAN_XUAT', 'DANG_GIAO', 'DA_GIAO'], cancelled = o.dealerStage === 'DA_HUY';
+  const idx = cancelled ? 0 : order.indexOf(o.dealerStage), done = o.status === 'HOAN_THANH';
+  return order.map((k, i) => ({ label: DEALER_ORDER[k][0], sub: i === 0 ? dt(o.submittedAt) : i === 1 && o.approvedAt ? dt(o.approvedAt) : i === 4 && o.completedAt ? date(o.completedAt) : i === 4 && o.status === 'DA_GIAO' ? 'Chờ bạn xác nhận đã nhận' : undefined, s: (cancelled && i === 0 ? 'bad' : i < idx || (i === idx && done) ? 'done' : i === idx && !cancelled ? 'cur' : '') as 'done' | 'cur' | 'bad' | '' }));
 }
 export default function OrderDetail() {
   const { id } = useParams(), { can, is } = useSession(), q = useGet(`/orders/${id}`), { busy, run } = useAct(), dealer = is('DEALER');
@@ -21,10 +27,10 @@ export default function OrderDetail() {
   return <Q q={q} rows={10}>{(o) => {
     const ck = o.checks, over = ck?.credit.level === 'OVER', heldAll = o.schedules.reduce((a: number, s: any) => a + s.lines.reduce((b: number, l: any) => b + l.reserved, 0), 0), early = ['CHO_KE_TOAN', 'CAN_BO_SUNG'].includes(o.status), live = ['CHO_BGD', 'CHO_SAN_XUAT', 'SAN_SANG_GIAO', 'DANG_GIAO'].includes(o.status), alloc = ['CHO_SAN_XUAT', 'SAN_SANG_GIAO', 'DANG_GIAO'].includes(o.status);
     const go = (path: string, body: unknown, ok: string) => run(() => post(`/orders/${id}${path}`, body), ok).then((r) => { if (r !== undefined) setM(null); return r; });
-    return <Page crumb={['Bán hàng', <Link key="l" className="lnk" to="/orders">Đơn hàng</Link>, o.code]} title={`${o.code} · ${o.dealerId?.name}`} acts={<><St m={ORDER} v={o.status} /><St m={PAY} v={o.paymentStatus} />
+    return <Page crumb={['Bán hàng', <Link key="l" className="lnk" to="/orders">Đơn hàng</Link>, dealer ? o.code : orderTitle(o.code, o.dealerId?.name)]} title={dealer ? o.code : orderTitle(o.code, o.dealerId?.name)} acts={<>{dealer ? <St m={DEALER_ORDER} v={o.dealerStage} /> : <St m={ORDER} v={o.status} />}<St m={PAY} v={o.paymentStatus} />
       {can('order.create') && early && (dealer || is('SALES')) && <Link className="btn btn-s" to={`/orders/${id}/edit`}><Icon n="edit" />Sửa đơn</Link>}{can('order.ship') && alloc && heldAll > 0 && <Btn kind="p" icon="truck" onClick={() => setM({ k: 'ship' })}>Xuất kho giao</Btn>}{can('order.allocate') && alloc && <><Btn icon="layers" busy={busy} onClick={() => go('/reserve', {}, 'Đã giữ thêm hàng')}>Giữ hàng ngay</Btn><Btn icon="route" onClick={() => setM({ k: 'transfer' })}>Điều chuyển</Btn></>}
       {can('order.requestChange') && live && !['MOI', 'TIEP_NHAN'].includes(o.changeRequest?.status) && <Btn icon="message" onClick={() => setM({ k: 'change' })}>Yêu cầu hủy / sửa</Btn>}{((can('order.cancel') && (early || live)) || (dealer && early)) && <Btn kind="d" onClick={() => setM({ k: 'cancel' })}>{o.shipments.length ? 'Kết thúc phần còn lại' : 'Hủy đơn'}</Btn>}<Btn icon="printer" onClick={() => window.print()}>In</Btn></>}>
-      <Card><Steps steps={stepsOf(o)} /></Card>
+      <Card><Steps steps={dealer ? dealerStepsOf(o) : stepsOf(o)} /></Card>
       {['MOI', 'TIEP_NHAN'].includes(o.changeRequest?.status) && <Alert tone="warn"><div className="row sp gap12" style={{ flexWrap: 'wrap' }}><span><b>Yêu cầu {o.changeRequest.type === 'HUY' ? 'hủy' : 'sửa'} đơn</b> ({o.changeRequest.status === 'MOI' ? 'mới' : 'đã tiếp nhận'}): {o.changeRequest.reason}</span>{can('order.arrive', 'order.cancel') && !is('ACC_WH') && <span className="row gap8">{o.changeRequest.status === 'MOI' && <Btn sm kind="p" busy={busy} onClick={() => go('/change-request/handle', { action: 'TIEP_NHAN' }, 'Đã tiếp nhận')}>Tiếp nhận</Btn>}<Btn sm onClick={() => setM({ k: 'rejReq' })}>Từ chối</Btn></span>}</div></Alert>}
       <div className="grid g-main"><div className="stack">
         <Card title={`Sản phẩm (${o.items.length} dòng · ${ton(o.totalKg)} tấn)`} extra={<span className="xs muted">Giá chốt tại thời điểm đặt</span>} pad={false}><Table cmp rows={o.items} keyOf={(i: any) => i.productId} cols={[{ h: 'Sản phẩm', cell: (i: any) => <><b>{i.name}</b><div className="sub">{i.code} · bao {num(i.kgPerBag)}kg</div></>, foot: 'Tổng' }, { h: 'SL bao', r: true, cell: (i: any) => num(i.qty), foot: num(o.items.reduce((a: number, i: any) => a + i.qty, 0)) }, { h: 'Tấn', r: true, cell: (i: any) => ton(i.qty * i.kgPerBag), foot: ton(o.totalKg) }, { h: 'Đơn giá', r: true, cell: (i: any) => vnd(i.price) }, { h: 'Thành tiền', r: true, cell: (i: any) => <b>{vnd(i.qty * i.price)}</b>, foot: vnd(o.total) }, ...(ck ? [{ h: 'Đáp ứng', cell: (i: any) => { const l = ck.lines.find((x: any) => x.code === i.code); return l?.ok ? <Chip tone="ok">Đủ</Chip> : <Chip tone="warn">Cần SX {num(l?.needTon, 1)} t</Chip>; } }] : [{ h: 'Đã giao / nhận', r: true, cell: (i: any) => <>{num(i.shipped)} / {num(i.received)}{i.cancelled > 0 && <div className="sub">hủy {num(i.cancelled)}</div>}</> }])]} /></Card>

@@ -1,5 +1,7 @@
 export type Tone = 'ok' | 'warn' | 'bad' | 'info' | 'neu' | 'g' | 'sand';
 type M = Record<string, [string, Tone]>;
+/** Trạng thái rút gọn đại lý nhìn thấy (BE trả về dealerStage). */
+export const DEALER_ORDER: M = { CHO_XAC_NHAN: ['Đang chờ xác nhận', 'warn'], DA_NHAN_DON: ['Đã nhận đơn', 'info'], DANG_SAN_XUAT: ['Đang sản xuất', 'g'], DANG_GIAO: ['Đang giao', 'info'], DA_GIAO: ['Đã giao', 'ok'], DA_HUY: ['Đã hủy', 'neu'] };
 export const ORDER: M = { CHO_KE_TOAN: ['Chờ KT duyệt', 'warn'], CAN_BO_SUNG: ['Cần bổ sung', 'warn'], CHO_BGD: ['Chờ BGĐ duyệt ngoại lệ', 'warn'], CHO_SAN_XUAT: ['Chờ sản xuất', 'info'], SAN_SANG_GIAO: ['Sẵn sàng giao', 'g'], DANG_GIAO: ['Đang giao', 'info'], DA_GIAO: ['Đã giao – chờ xác nhận', 'sand'], HOAN_THANH: ['Hoàn thành', 'ok'], TU_CHOI: ['Từ chối', 'bad'], DA_HUY: ['Đã hủy', 'neu'] };
 export const PAY: M = { CHUA_PHAT_SINH: ['Chưa phát sinh', 'neu'], CHUA_DEN_HAN: ['Chưa đến hạn', 'info'], SAP_DEN_HAN: ['Sắp đến hạn', 'warn'], QUA_HAN: ['Quá hạn', 'bad'], TT_MOT_PHAN: ['TT một phần', 'sand'], DA_THANH_TOAN: ['Đã thanh toán', 'ok'] };
 export const PAYMENT: M = { CHO_XAC_NHAN: ['Chờ xác nhận', 'warn'], DA_XAC_NHAN: ['Đã xác nhận', 'ok'], TU_CHOI: ['Từ chối', 'bad'] };
