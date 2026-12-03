@@ -1,0 +1,14 @@
+/* Theme đỏ (#D92D20) – thay bảng màu chủ đạo --g* bằng sắc đỏ; chữ và nền giữ như theme xanh dương.
+   Màu trạng thái "đạt" (xanh lá) và cảnh báo không đổi. */
+[data-theme="red"]{
+  --g900:#7A1111; --g800:#9E1B1B; --g700:#D92D20; --g600:#E5484D; --g500:#F07178;
+  --g200:#FBC9CB; --g100:#FDECEC; --g50:#FFF5F5;
+  --ink:#101828; --ink2:#344054; --ink3:#667085; --ink4:#98A2B3;
+  --line:#E4E9F0; --line2:#F0F3F7; --bg:#F8FAFC;
+  --info:#0E7490; --infobg:#E1F3F7;
+}
+[data-theme="red"] .w .nav{color:var(--ink2)}
+[data-theme="red"] .w .nav .i{color:var(--ink3)}
+[data-theme="red"] .w .nav.on{color:var(--g700);font-weight:600}
+[data-theme="red"] .w .nav.on .i{color:var(--g700)}
+[data-theme="red"] .w .brand b{color:var(--g700)}

@@ -1,13 +1,14 @@
 import { useSyncExternalStore } from 'react';
 
-/** blue = mặc định: chữ đen, màu chủ đạo xanh dương theo logo đối tác;
+/** red = mặc định: màu chủ đạo đỏ;
+ *  blue = xanh dương theo logo đối tác (mặc định cũ);
  *  black = chữ đen, nút màu xanh lá; green = chữ menu / liên kết màu xanh lá. */
-export type Theme = 'black' | 'green' | 'blue';
-export const THEMES: Theme[] = ['blue', 'black', 'green'];
-export const THEME_LABEL: Record<Theme, string> = { blue: 'Xanh dương (mặc định)', black: 'Xanh lá – chữ đen', green: 'Xanh lá – chữ xanh' };
-export const THEME_DOT: Record<Theme, string> = { black: '#000', green: '#19663F', blue: '#0061EC' };
+export type Theme = 'black' | 'green' | 'blue' | 'red';
+export const THEMES: Theme[] = ['red', 'blue', 'black', 'green'];
+export const THEME_LABEL: Record<Theme, string> = { red: 'Đỏ (mặc định)', blue: 'Xanh dương', black: 'Xanh lá – chữ đen', green: 'Xanh lá – chữ xanh' };
+export const THEME_DOT: Record<Theme, string> = { black: '#000', green: '#19663F', blue: '#0061EC', red: '#D92D20' };
 const KEY = 'gh.theme', subs = new Set<() => void>();
-const load = (): Theme => { try { const v = localStorage.getItem(KEY) as Theme; return THEMES.includes(v) ? v : 'blue'; } catch { return 'blue'; } };
+const load = (): Theme => { try { const v = localStorage.getItem(KEY) as Theme; return THEMES.includes(v) ? v : 'red'; } catch { return 'red'; } };
 let current = load();
 const apply = () => { document.documentElement.dataset.theme = current; };
 apply();
